@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelpChat — Coding & DSA Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Marked.js for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Highlight.js for code syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <div class="app-wrapper">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">💬</span>
+          <span class="logo-text">HelpChat</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" title="Close sidebar">✕</button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <span>＋</span> New Chat
+      </button>
+
+      <div class="sidebar-section-title">Topics I excel at</div>
+      <div class="topic-chips">
+        <div class="chip" data-prompt="Array & String problems in DSA">🗂️ Arrays & Strings</div>
+        <div class="chip" data-prompt="Linked List data structure concepts and problems">🔗 Linked Lists</div>
+        <div class="chip" data-prompt="Tree and Graph traversal algorithms">🌲 Trees & Graphs</div>
+        <div class="chip" data-prompt="Dynamic Programming patterns and problems">🧮 Dynamic Programming</div>
+        <div class="chip" data-prompt="Sorting and Searching algorithms">🔍 Sorting & Searching</div>
+        <div class="chip" data-prompt="Big O notation and time/space complexity">⏱️ Time Complexity</div>
+        <div class="chip" data-prompt="System Design concepts and patterns">🏗️ System Design</div>
+        <div class="chip" data-prompt="Python programming help">🐍 Python</div>
+        <div class="chip" data-prompt="JavaScript programming help">🌐 JavaScript</div>
+        <div class="chip" data-prompt="C++ programming for competitive coding">⚙️ C++</div>
+      </div>
+
+      <div class="sidebar-section-title" style="margin-top:auto; padding-top:1rem;">History</div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">No conversations yet</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="model-badge">⚡ Powered by Groq &nbsp;|&nbsp; 👨‍💻 Dev: Tamim</div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CHAT AREA ── -->
+    <main class="chat-main">
+
+      <!-- Top bar -->
+      <header class="chat-header">
+        <button class="menu-btn" id="menuBtn" title="Open sidebar">☰</button>
+        <div class="header-title">
+          <span class="header-icon">💬</span>
+          <span>HelpChat</span>
+          <span class="header-badge">Coding & DSA</span>
+        </div>
+        <button class="clear-btn" id="clearBtn" title="Clear chat">🗑️</button>
+      </header>
+
+      <!-- Messages container -->
+      <div class="messages-container" id="messagesContainer">
+        <!-- Welcome screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-logo">💬</div>
+          <h1 class="welcome-title">HelpChat</h1>
+          <p class="welcome-subtitle">আপনার Personal Coding & DSA Assistant</p>
+          <p class="welcome-desc">
+            Coding, DSA, algorithms, data structures, system design — যেকোনো technical প্রশ্ন করুন বাংলায় বা English-এ।
+            আমি সেই ভাষায়ই উত্তর দেব।
+          </p>
+          <div class="welcome-cards">
+            <div class="welcome-card" data-prompt="Binary search algorithm ta explain koro with code example">
+              <div class="card-icon">🔍</div>
+              <div class="card-text">Binary Search বুঝতে চাই কোড সহ</div>
+            </div>
+            <div class="welcome-card" data-prompt="Two Sum problem solve koro optimal way te">
+              <div class="card-icon">🧩</div>
+              <div class="card-text">Two Sum — Optimal Solution</div>
+            </div>
+            <div class="welcome-card" data-prompt="Explain time and space complexity with Big O notation">
+              <div class="card-icon">⏱️</div>
+              <div class="card-text">Big O Notation explained</div>
+            </div>
+            <div class="welcome-card" data-prompt="Dynamic programming keno use kori? Memoization vs Tabulation?">
+              <div class="card-icon">🧮</div>
+              <div class="card-text">Dynamic Programming কখন ব্যবহার করব?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input area -->
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            class="user-input"
+            placeholder="Coding বা DSA নিয়ে যেকোনো প্রশ্ন করুন... (Bangla বা English)"
+            rows="1"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" title="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span class="input-hint">Enter ↵ to send &nbsp;·&nbsp; Shift+Enter for new line</span>
+          <span class="lang-indicator" id="langIndicator">🌐 Auto-detect language</span>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal">
+      <div class="modal-icon">🔑</div>
+      <h2 class="modal-title">Groq API Key দিন</h2>
+      <p class="modal-desc">
+        Groq — <strong>সম্পূর্ণ Free, Bangladesh এ কাজ করে!</strong><br/><br/>
+        <strong>①</strong> <a href="https://console.groq.com/keys" target="_blank" class="modal-link">console.groq.com/keys</a> তে যান<br/>
+        <strong>②</strong> Sign up করুন (Google দিয়েও হবে)<br/>
+        <strong>③</strong> <strong>"Create API Key"</strong> click করুন<br/>
+        <strong>④</strong> Key copy করে নিচে paste করুন
+      </p>
+      <input type="text" id="apiKeyInput" class="modal-input" placeholder="gsk_... (এখানে paste করুন)" />
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="saveApiKey">✅ Save & Start</button>
+      </div>
+      <p class="modal-note">🔒 Key শুধু আপনার browser এ থাকবে, কোথাও পাঠানো হবে না।</p>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
