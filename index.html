@@ -1188,14 +1188,14 @@
         <div class="section-title-wrap">
           <div class="section-tag">// Backend Development</div>
           <h2 class="section-title">Backend Development</h2>
-          <p class="section-subtitle">Game systems and developer tools built around reliable logic, clear state management, and practical architecture.</p>
+          <p class="section-subtitle">Game engines, developer debugging platforms, and local-first productivity systems built around reliable logic, state management, and practical architecture.</p>
         </div>
 
         <div class="projects-grid">
           <article class="project-card">
             <div class="project-top">
               <span class="project-badge">Java / Game Engine</span>
-              <a href="https://github.com/aytamim83" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View GitHub Profile">
+              <a href="https://github.com/aytamim83" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View GitHub Profile" aria-label="View Battleship GitHub Profile">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                 </svg>
@@ -1234,8 +1234,8 @@
 
           <article class="project-card">
             <div class="project-top">
-              <span class="project-badge">Developer Platform / Serverless API</span>
-              <a href="https://github.com/aytamim83/b" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View BugNex Source">
+              <span class="project-badge project-badge-cyan">Serverless API / Developer Platform</span>
+              <a href="https://github.com/aytamim83/b" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View BugNex Source" aria-label="View BugNex source on GitHub">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                 </svg>
@@ -1244,25 +1244,69 @@
 
             <h3 class="project-card-title">BugNex — Programming Learning &amp; Debugging Platform</h3>
             <p class="project-description">
-              A developer learning platform with a code analyzer, visualizer, debugging history, challenges, and a serverless execution endpoint for C, C++, Java, and Python.
+              A local-first programming and debugging command center combining a Vercel serverless execution gateway for C, C++, Java, and Python with deterministic diagnostics in English and Bangla.
             </p>
 
             <ul class="project-highlights">
-              <li>Runs submitted programs through a Vercel function that communicates with Wandbox</li>
-              <li>Provides local rule-based code hints, line explanations, and a step-through visualizer</li>
-              <li>Stores profiles, debugging history, bug notes, and learning progress in browser storage</li>
+              <li>Built the <code>/api/submit</code> Vercel function integrating Wandbox with 5-min compiler caching, request timeouts, and Java <code>Main</code> class normalization</li>
+              <li>Engineered deterministic four-part explanations, expected-output diffing, a bounded Code Flow Lab tracer (500-step cap), and Line Execution Visualizer</li>
+              <li>Included a 60-entry Error Library, 12-topic animated DSA Guide, 21-question Interview Prep, and WPM Coding Speed Test</li>
+              <li>Implemented local-first profile persistence, JSON backup/restore, and an installable PWA offline shell via Service Worker</li>
             </ul>
 
             <div class="project-tech-tags">
               <span class="tech-tag">JavaScript</span>
               <span class="tech-tag">Vercel Functions</span>
               <span class="tech-tag">Wandbox API</span>
-              <span class="tech-tag">localStorage</span>
+              <span class="tech-tag">Static Tracer</span>
+              <span class="tech-tag">PWA / localStorage</span>
             </div>
 
             <div class="project-links">
               <a href="https://github.com/aytamim83/b" target="_blank" rel="noopener noreferrer" class="project-link-btn">
                 <span>View BugNex Source</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-badge project-badge-indigo">Local-First PWA / Modular Web App</span>
+              <a href="https://github.com/aytamim83" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View GitHub Profile" aria-label="View LifeDesk GitHub Profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+            </div>
+
+            <h3 class="project-card-title">LifeDesk — Personal Productivity &amp; Finance Workspace</h3>
+            <p class="project-description">
+              A privacy-first, bilingual (English &amp; Bangla) personal command center uniting daily finance ledgers, tasks, notes, habit tracking, and client-side security and image utilities.
+            </p>
+
+            <ul class="project-highlights">
+              <li>Architected schema-normalized <code>localStorage</code> persistence across 11 JS modules with JSON backup/restore reminders and CSV ledger export</li>
+              <li>Built a personal finance suite with date-wise income/expense ledgers, Safe-to-Spend limits, bill splitting, debt tracking, and recurring bills</li>
+              <li>Implemented browser-local utilities via Web Crypto API (password generator), HTML5 Canvas (image compressor/converter/Base64), QR codes, and calculators</li>
+              <li>Delivered Pomodoro focus timers, habit streaks, <code>Ctrl+K</code> quick search, bilingual EN/BN i18n, and offline PWA caching via Service Worker</li>
+            </ul>
+
+            <div class="project-tech-tags">
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Web Crypto &amp; Canvas</span>
+              <span class="tech-tag">i18n (EN / BN)</span>
+              <span class="tech-tag">JSON / CSV Export</span>
+              <span class="tech-tag">PWA / Service Worker</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/aytamim83" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <span>GitHub Profile</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                   <polyline points="15 3 21 3 21 9"></polyline>

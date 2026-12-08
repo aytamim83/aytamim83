@@ -10,7 +10,7 @@ A modern, fast, zero-dependency portfolio designed specifically for **Software E
 - **Interactive Terminal Simulator**: A functional CLI console built right into the browser supporting commands like `help`, `whoami`, `skills`, `projects`, `battleship`, `edu`, `curl api/tamim`, and `clear`.
 - **Dynamic & Centralized Data (`js/data.js`)**: All personal info, projects, skills, education, and links live in one clean configuration file. You never have to sift through dense HTML to update your content!
 - **Featured Project Cards**: Highlights architecture decisions, state machines, algorithmic complexities, and tech tags.
-- **Backend Development Showcase**: A dedicated section for the Battleship game engine and BugNex programming learning and debugging platform.
+- **Backend Development Showcase**: A dedicated section featuring 3 works: the Battleship game engine, the BugNex programming learning and debugging platform, and the LifeDesk personal productivity and finance workspace.
 - **Problem Solving & Competitive Programming Showcase**: Dedicated section emphasizing asymptotic complexity ($O(N)$, $O(\log N)$) and modern C++ STL proficiency.
 - **Zero-Build, Pure Standards**: Runs instantly in any browser without needing Node.js or npm packages.
 - **100% Responsive & Accessible**: Optimized for mobile screens, tablets, and desktop displays.
