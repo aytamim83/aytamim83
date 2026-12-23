@@ -1232,7 +1232,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-project-url="https://aytamim83.github.io/bugnex/" tabindex="0" role="link" aria-label="Open BugNex live website" style="cursor: pointer;">
             <div class="project-top">
               <span class="project-badge project-badge-cyan">Serverless API / Developer Platform</span>
               <a href="https://github.com/aytamim83/b" target="_blank" rel="noopener noreferrer" class="project-link-btn" title="View BugNex Source" aria-label="View BugNex source on GitHub">
@@ -1263,12 +1263,12 @@
             </div>
 
             <div class="project-links">
-              <a href="https://github.com/aytamim83/b" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                <span>View BugNex Source</span>
+              <a href="https://aytamim83.github.io/bugnex/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <span>Visit Live Website</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                   <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
+             <article class="project-card" data-project-url="https://lifedesk-one.vercel.app" tabindex="0" role="link" aria-label="Open LifeDesk live website" style="cursor: pointer;">"21" y2="3"></line>
                 </svg>
               </a>
             </div>
@@ -1305,8 +1305,8 @@
             </div>
 
             <div class="project-links">
-              <a href="https://github.com/aytamim83" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                <span>GitHub Profile</span>
+              <a href="https://lifedesk-one.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                <span>Visit Live Website</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                   <polyline points="15 3 21 3 21 9"></polyline>
@@ -1605,5 +1605,24 @@
   <script>
     document.getElementById('currentYear').textContent = new Date().getFullYear();
   </script>
+
+  <script>
+    // Open the live BugNex and LifeDesk deployments when their showcase cards are clicked.
+    document.querySelectorAll('#backend-development .project-card[data-project-url]').forEach((card) => {
+      const openProject = () => window.open(card.dataset.projectUrl, '_blank', 'noopener,noreferrer');
+      card.addEventListener('click', (event) => {
+        // Links inside each card (such as GitHub) keep their own behavior.
+        if (event.target.closest('a, button, input, textarea, select, summary')) return;
+        openProject();
+      });
+      card.addEventListener('keydown', (event) => {
+        if ((event.key === 'Enter' || event.key === ' ') && event.target === card) {
+          event.preventDefault();
+          openProject();
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>
